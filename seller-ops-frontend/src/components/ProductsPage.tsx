@@ -81,7 +81,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({ accountId }) => {
         <div className="card">
           <p className="text-gray-500 text-sm">Avg Price</p>
           <p className="text-2xl font-bold">
-            ${Number(stats?.averagePrice ?? 0).toFixed(2)}
+            ₹{Number(stats?.averagePrice ?? 0).toFixed(2)}
           </p>
         </div>
         <div className="card bg-red-50">
@@ -132,7 +132,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({ accountId }) => {
                       {product.title}
                     </p>
                   </td>
-                  <td className="py-3 px-4 text-right">${Number(product.price ?? 0).toFixed(2)}</td>
+                  <td className="py-3 px-4 text-right">₹{Number(product.price ?? 0).toFixed(2)}</td>
                   <td className="py-3 px-4 text-right">
                     <span className={`font-semibold ${product.currentStock < 10 ? 'text-red-600' : 'text-green-600'}`}>
                       {product.currentStock}

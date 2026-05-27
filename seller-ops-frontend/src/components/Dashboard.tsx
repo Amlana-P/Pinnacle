@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { sellerAPI } from '../services/api';
 import { BarChart, Bar, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
-import { DollarSign, ShoppingCart, Package, TrendingUp } from 'lucide-react';
+import { IndianRupee, ShoppingCart, Package, TrendingUp } from 'lucide-react';
 
 interface DashboardProps {
   accountId: string;
@@ -109,9 +109,9 @@ export const Dashboard: React.FC<DashboardProps> = ({ accountId }) => {
           <div className="flex items-center justify-between">
             <div>
               <p className="text-gray-500 text-sm">Total Sales</p>
-              <p className="text-2xl font-bold">${stats?.summary.totalSales.toFixed(2) || 0}</p>
+              <p className="text-2xl font-bold">₹{stats?.summary.totalSales.toFixed(2) || 0}</p>
             </div>
-            <DollarSign className="text-green-500" size={32} />
+            <IndianRupee className="text-green-500" size={32} />
           </div>
         </div>
 
@@ -139,7 +139,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ accountId }) => {
           <div className="flex items-center justify-between">
             <div>
               <p className="text-gray-500 text-sm">Avg Order Value</p>
-              <p className="text-2xl font-bold">${stats?.summary.avgOrderValue.toFixed(2) || 0}</p>
+              <p className="text-2xl font-bold">₹{stats?.summary.avgOrderValue.toFixed(2) || 0}</p>
             </div>
             <TrendingUp className="text-orange-500" size={32} />
           </div>
@@ -168,7 +168,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ accountId }) => {
               <YAxis />
               <Tooltip />
               <Legend />
-              <Line type="monotone" dataKey="sales" stroke="#3B82F6" name="Sales ($)" />
+              <Line type="monotone" dataKey="sales" stroke="#3B82F6" name="Sales (₹)" />
             </LineChart>
           </ResponsiveContainer>
         </div>
@@ -208,7 +208,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ accountId }) => {
                   <td className="py-3 font-mono text-xs">{product.asin}</td>
                   <td className="py-3">{product.sku}</td>
                   <td className="py-3 text-right">{product.quantity}</td>
-                  <td className="py-3 text-right font-semibold">${product.revenue.toFixed(2)}</td>
+                  <td className="py-3 text-right font-semibold">₹{product.revenue.toFixed(2)}</td>
                   <td className="py-3 text-right">{product.orderCount}</td>
                 </tr>
               ))}

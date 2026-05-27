@@ -139,7 +139,7 @@ export const OrdersPage: React.FC<OrdersPageProps> = ({ accountId }) => {
                     </div>
                   </td>
                   <td className="py-3 px-4 text-gray-600">{new Date(order.purchaseDate).toLocaleDateString()}</td>
-                  <td className="py-3 px-4 text-right font-semibold">${order.totalAmount.toFixed(2)}</td>
+                  <td className="py-3 px-4 text-right font-semibold">₹{order.totalAmount.toFixed(2)}</td>
                   <td className="py-3 px-4">
                     <span className={getStatusColor(order.status)}>{order.status}</span>
                   </td>
